@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miniport"
+dynamic = ["version"]
+description = "迷你组合实验室：离线优先的组合体检、再平衡与有效前沿 CLI，输出中文 Markdown 报告"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "passlife02" }]
+keywords = [
+    "portfolio", "portfolio-analysis", "risk-contribution", "drawdown",
+    "rebalancing", "efficient-frontier", "sharpe", "cli", "chinese",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Chinese (Simplified)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+live = ["yfinance>=0.2.54"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+miniport = "miniport.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "miniport.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["miniport*"]
+
+[tool.setuptools.package-data]
+miniport = ["demo/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

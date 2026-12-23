@@ -1,0 +1,75 @@
+miniport
+========
+
+miniport is a derivative work. It is not the original project and is not
+affiliated with, endorsed by, or maintained by the original authors.
+
+Upstream lineage
+----------------
+1. portfolio-analysis (the direct parent of this project)
+   URL      https://github.com/bharinosha/portfolio-analysis
+   License  MIT (its LICENSE.txt carries the FinQuant MIT notice below)
+   Copyright (C) 2019 Frank Milthaler
+   - CLI layer, performance and rebalancing module, type utilities and tests
+     used as the starting point.
+
+2. FinQuant (the parent of portfolio-analysis)
+   URL      https://github.com/fmilthaler/FinQuant
+   License  MIT
+   Copyright (C) 2019 Frank Milthaler
+   - Efficient frontier, optimisation routines and statistical helpers.
+
+The upstream MIT text is reproduced in full below as required by its notice.
+The MIT license of miniport itself (Copyright (c) 2026 passlife02) is in the
+LICENSE file.
+
+Modifications made in this derivative (2026-12)
+-----------------------------------------------
+1. Renamed the Python package to `miniport` and the distribution to `miniport`;
+   command line entry point is now `miniport` (also runnable as
+   `python -m miniport`).
+2. Removed the plotting methods (`plot_efrontier`, `plot_optimal_portfolios`)
+   and the matplotlib dependency; all output is plain text / Markdown / JSON.
+3. Replaced click + rich + mandatory yfinance with the standard library
+   `argparse` and an offline-first data layer (`miniport/data.py`).
+   yfinance is an optional extra used only by `--live`.
+4. Added `miniport/demo/prices.csv` and `demo/holdings.csv` so every command
+   runs without network access or an API key.
+5. Added `miniport/diagnose.py`: portfolio check-up combining value and
+   weights, performance metrics, marginal risk contribution, drawdown profile
+   with recovery date, concentration measures (HHI, effective holdings),
+   target weights and a self-financing rebalance order list, rendered to a
+   Chinese Markdown report. Added the `checkup` and `demo` commands.
+6. Added JSON output (`--json`) for report-style commands and Markdown report
+   export (`-o FILE`).
+7. Fixed `performance.rebalance_orders`: a line whose target weight equals its
+   current weight is now reported as "hold" with zero shares even when
+   `min_trade` is 0 (upstream labelled it "sell").
+8. Fixed the optimiser keyword calls in the CLI (`efficient_return(target=...)`
+   and `efficient_volatility(target=...)`), which upstream called with
+   non-existent parameter names.
+9. Annualised the risk-free rate consistently in Monte Carlo simulation.
+10. Removed upstream test data, docs and CI configuration; added a new test
+    suite for the derivative (`tests/test_miniport.py`).
+
+Retained upstream MIT license text (FinQuant / portfolio-analysis)
+------------------------------------------------------------------
+Copyright (C) 2019 Frank Milthaler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
